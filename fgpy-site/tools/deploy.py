@@ -31,8 +31,22 @@ from pathlib import Path, PurePosixPath
 # Nombres que nunca se borran del hosting durante la limpieza.
 KEEP_REMOTE = {".htaccess"}
 
+# El docroot está compartido con otras aplicaciones: estas carpetas no son parte
+# del build y el cleanup no debe tocarlas (comprobantes subidos por la app de
+# viajes, validaciones de Let's Encrypt y cgi-bin del hosting).
+KEEP_REMOTE_DIRS = {"comprobantes", ".well-known", "cgi-bin"}
+
 # Carpetas estándar del servidor que se dejan aunque queden vacías.
-KEEP_DIRS = {"cgi-bin"}
+KEEP_DIRS = KEEP_REMOTE_DIRS
+
+
+def is_protected(rel: str) -> bool:
+    """True si la ruta remota es ajena al build y no se puede borrar."""
+    return (
+        rel in KEEP_REMOTE
+        or rel.startswith(".htaccess.BKP")
+        or rel.split("/", 1)[0] in KEEP_REMOTE_DIRS
+    )
 
 
 # --------------------------------------------------------------------------- config
@@ -281,7 +295,7 @@ def do_upload(ftp: ftplib.FTP, cfg: Config, dist: Path, htaccess: Path | None) -
 
     # 2. Borrar lo que quedó del sitio anterior y ya no existe en el build.
     remote_files = set(walk_remote(ftp, cfg.root))
-    stale = sorted(remote_files - set(manifest) - KEEP_REMOTE)
+    stale = sorted(rel for rel in remote_files - set(manifest) if not is_protected(rel))
     for rel in stale:
         remote_path = posixpath.join(cfg.root, rel)
         try:
