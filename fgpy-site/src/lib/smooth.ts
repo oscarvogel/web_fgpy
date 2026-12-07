@@ -11,6 +11,15 @@ export const prefersReducedMotion = () =>
 /** Instancia de Lenis activa, para poder dirigir el scroll desde la app. */
 let lenis: Lenis | null = null
 
+/** Frena el scroll de fondo mientras hay una capa modal abierta (galería). */
+export function stopSmoothScroll() {
+  lenis?.stop()
+}
+
+export function startSmoothScroll() {
+  lenis?.start()
+}
+
 /** Lenis smooth scroll driven by GSAP's ticker so ScrollTrigger stays in sync. */
 export function useSmoothScroll() {
   useEffect(() => {
