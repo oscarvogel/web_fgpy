@@ -77,6 +77,9 @@ function Stage({ front }: { front: boolean }) {
 
 export default function HeroMosaic() {
   const root = useRef<HTMLElement>(null)
+  // Con movimiento reducido no hay animación: se muestra el estado final estático
+  // (mosaico armado + FGPY + titular) en una sola pantalla.
+  const reduced = prefersReducedMotion()
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return
@@ -118,14 +121,14 @@ export default function HeroMosaic() {
   }, [])
 
   return (
-    <section ref={root} id="inicio" className="relative h-[160svh]" aria-label="Presentación">
+    <section ref={root} id="inicio" className={`relative ${reduced ? 'h-svh' : 'h-[160svh]'}`} aria-label="Presentación">
       <div className="sticky top-0 h-svh overflow-hidden">
         <Stage front={false} />
 
         <p
           data-wordmark
           aria-hidden
-          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden font-display text-[27vw] font-medium leading-none tracking-[-0.06em] text-ink opacity-0"
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden font-display text-[27vw] font-medium leading-none tracking-[-0.06em] text-ink ${reduced ? 'z-40' : 'z-10 opacity-0'}`}
         >
           {'FGPY'.split('').map((ch, i) => (
             <span key={i} className="inline-block">{ch}</span>
