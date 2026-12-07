@@ -13,27 +13,29 @@ npm run dev      # http://localhost:5173
 
 ```sh
 npm ci
-npm run build    # genera la carpeta dist/
+npm run build    # vite build + prerender de la home
 ```
+
+`npm run build` prerenderiza la home con Chrome headless para que el HTML salga
+con el contenido real (buscadores y asistentes que no ejecutan JavaScript).
+Necesita Chrome o Edge instalado; si está en otra ruta, definí `CHROME_PATH`.
+Para regenerar solo el HTML sobre un `dist/` existente: `npm run prerender`.
 
 Subir **el contenido de `dist/`** a la raíz pública del hosting (`public_html` o equivalente).
 
 ### Configuración del servidor
 
-Cualquier URL que no exista debe devolver `index.html`, así se muestra la página 404 del sitio en lugar del error del servidor.
-
-Apache (`.htaccess` en la raíz pública):
+Las rutas que no existen deben responder **404** (no 200) y mostrar la página
+de "no encontrado" del sitio. Apache sirve el SPA desde el documento de error:
 
 ```apache
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^ /index.html [L]
+ErrorDocument 404 /index.html
 ```
 
 Nginx:
 
 ```nginx
-location / { try_files $uri /index.html; }
+error_page 404 /index.html;
 ```
 
 ## Datos del negocio

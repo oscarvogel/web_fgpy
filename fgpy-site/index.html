@@ -2,13 +2,19 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <!-- Si hay JS, se oculta el HTML prerenderizado hasta que React monta:
+         así no se ve el estado final antes de que arranquen las animaciones.
+         Sin JS no se agrega la clase y el contenido estático queda visible. -->
+    <script>document.documentElement.classList.add('js-loading')</script>
     <link rel="icon" href="/img/fgpy.ico" />
     <link rel="apple-touch-icon" href="/img/fgpy.png" />
     <!-- Hero photo is a CSS background set by JS, so the browser can't discover it early on its own. -->
     <link rel="preload" as="image" href="/img/slider2.webp" type="image/webp" fetchpriority="high" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d0f0d" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- Con el HTML prerenderizado, el contenido se oculta hasta que React monta
+         (lo saca main.tsx). Evita el salto del estado final a la animación. -->
+    <style>html.js-loading #root { visibility: hidden; }</style>    <meta name="robots" content="index, follow, max-image-preview:large" />
     <title>Forestal Paraguay | Chips de biomasa y servicios forestales</title>
     <meta name="description" content="Chips de biomasa y servicios forestales integrales para la industria en Encarnación, Itapúa: trozado, transporte, caminos y abastecimiento." />
     <link rel="canonical" href="https://forestalparaguay.com/" />

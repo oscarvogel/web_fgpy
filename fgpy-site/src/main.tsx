@@ -10,8 +10,16 @@ const router = createBrowserRouter([
   { path: '/', element: <App />, errorElement: <NotFound />, children: [{ index: true, element: <Home /> }] },
 ])
 
-createRoot(document.getElementById('root')!).render(
+const root = createRoot(document.getElementById('root')!)
+
+root.render(
   <StrictMode>
     <RouterProvider router={router} />
   </StrictMode>,
 )
+
+// Si el HTML viene prerenderizado, recién ahora se muestra: así no se ve el
+// estado final antes de que arranquen las animaciones.
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => document.documentElement.classList.remove('js-loading'))
+})

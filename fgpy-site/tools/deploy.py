@@ -355,6 +355,19 @@ def do_verify(cfg: Config) -> int:
         if path == "/ruta-que-no-existe":
             extra = " (SPA)" if b"<div id=\"root\"" in body or b"id=\"root\"" in body else " (no parece el SPA)"
         print(f"[{mark}] {path} -> {status} (esperado {expected}) - {label}{extra}")
+
+    # El HTML de la home tiene que traer el contenido prerenderizado: si el build
+    # se publicó sin `node tools/prerender.mjs`, los bots sin JS ven un div vacío.
+    try:
+        with urllib.request.urlopen(base.rstrip("/") + "/", timeout=30) as response:
+            home = response.read().decode("utf-8", "replace")
+        prerendered = "Trozado con garra trozadora" in home
+        failures += 0 if prerendered else 1
+        print(f"[{'ok' if prerendered else '!!'}] / -> {'HTML prerenderizado' if prerendered else 'sin contenido (falta prerender)'}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[!] / -> no se pudo verificar el prerender: {exc}")
+        failures += 1
+
     return failures
 
 
