@@ -326,8 +326,9 @@ def do_verify(cfg: Config) -> int:
         ("/", 200, "página principal"),
         ("/sitemap.xml", 200, "sitemap"),
         ("/robots.txt", 200, "robots"),
+        ("/llms.txt", 200, "llms.txt"),
         ("/componentes/servicios/", 301, "redirect de URL vieja"),
-        ("/ruta-que-no-existe", 200, "404 del SPA (rewrite)"),
+        ("/ruta-que-no-existe", 404, "404 real del SPA"),
     ]
 
     failures = 0

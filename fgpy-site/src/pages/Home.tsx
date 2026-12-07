@@ -6,6 +6,7 @@ import Gallery from '../sections/Gallery'
 import ServicesIndex from '../sections/ServicesIndex'
 import Stats from '../sections/Stats'
 import Manifesto from '../sections/Manifesto'
+import Faq from '../sections/Faq'
 import Quote from '../sections/Quote'
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
       <Gallery />
       <ServicesIndex />
       <Manifesto />
+      <Faq />
       <Quote />
     </>
   )

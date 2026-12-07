@@ -1,14 +1,26 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# Forestal Paraguay · hosting compartido (Ferozo / Hostmar)
+# ═══════════════════════════════════════════════════════════════════════════
+# Forestal Paraguay — hosting compartido (Ferozo / Hostmar)
 #
 # Esta carpeta pública (docroot) la comparten este sitio y las reglas de
 # redirección de los dominios hermanos del mismo hosting. Al reemplazar el
 # sitio por el nuevo (fgpy-site, Vite + React) hay que CONSERVAR esas reglas.
-# ─────────────────────────────────────────────────────────────────────────────
+# ═══════════════════════════════════════════════════════════════════════════
 
-# ─── Dominios hermanos en el mismo hosting ───────────────────────────────────
-# Reglas originales, sin tocar. Apuntan a los vhosts de viajes. y dashboard.
+# ───────────────────────── Host canónico: https sin www ─────────────────────────
+# Una sola versión indexable. Va en dos reglas separadas: www → sin www siempre,
+# y http → https solo para el host canónico (con guarda por X-Forwarded-Proto
+# para no entrar en loop detrás de un proxy que termina el TLS).
 RewriteEngine on
+RewriteCond %{HTTP_HOST} ^www\.forestalparaguay\.com$ [NC]
+RewriteRule ^ https://forestalparaguay.com%{REQUEST_URI} [R=301,L,NE]
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteCond %{HTTP_HOST} ^forestalparaguay\.com$ [NC]
+RewriteRule ^ https://forestalparaguay.com%{REQUEST_URI} [R=301,L,NE]
+
+# ───────────────────────── Dominios hermanos en el mismo hosting ─────────────────────────
+# Reglas originales, sin tocar. Apuntan a los vhosts de viajes. y dashboard.
 RewriteCond %{HTTP_HOST} ^viajes.forestalparaguay.com [OR]
 RewriteCond %{HTTP_HOST} ^www.viajes.forestalparaguay.com$
 RewriteRule ^(.*)$ http://extranet-fasa.ddns.net [R=301,L]
@@ -16,14 +28,14 @@ RewriteCond %{HTTP_HOST} ^dashboard.forestalparaguay.com [OR]
 RewriteCond %{HTTP_HOST} ^www.dashboard.forestalparaguay.com$
 RewriteRule ^(.*)$ http://extranet-fasa.ddns.net [R=301,L]
 
-# ─── Forestal Paraguay (www.)forestalparaguay.com · sitio nuevo ──────────────
+# ───────────────────────── Forestal Paraguay — sitio nuevo ─────────────────────────
 # 1) Las URLs del sitio anterior de Eleventy pasan a las anclas del sitio nuevo.
 #    Se hacen con RewriteRule (y no RedirectMatch) para poder condicionar por
 #    host: así no interceptan las URLs de los dominios hermanos de arriba.
 #
 #    El flag NE (noescape) es obligatorio: sin él mod_rewrite escapa el "#" del
 #    ancla como "%23" y el Location queda como /%23servicios, que el SPA
-#    interpreta como una ruta inexistente y termina en la 404.
+#    interpreta como una ruta inexistente.
 RewriteCond %{HTTP_HOST} ^(www\.)?forestalparaguay\.com$
 RewriteRule ^componentes/servicios/?$       /#servicios [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(www\.)?forestalparaguay\.com$
@@ -31,9 +43,23 @@ RewriteRule ^componentes/vision_y_mision/?$ /#nosotros  [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(www\.)?forestalparaguay\.com$
 RewriteRule ^componentes/contacto/?$       /#cotizar   [R=301,L,NE]
 
-# 2) Rewrite del SPA: toda ruta que no sea un archivo real devuelve index.html,
-#    para que la 404 la muestre el propio sitio y no Apache.
-RewriteCond %{HTTP_HOST} ^(www\.)?forestalparaguay\.com$
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+# 2) 404 real. Antes un catch-all devolvía index.html con status 200 para
+#    cualquier ruta (soft 404). Ahora Apache responde 404 y ErrorDocument sirve
+#    el SPA, que muestra su propia página de "no encontrado". La URL se mantiene
+#    y el status es el correcto para buscadores y asistentes.
+ErrorDocument 404 /index.html
+
+# 3) Caché. Los assets de Vite llevan hash en el nombre: se pueden cachear para
+#    siempre. Las imágenes no llevan hash, así que van con una semana. El HTML
+#    se revalida siempre para que un deploy se vea al instante.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
