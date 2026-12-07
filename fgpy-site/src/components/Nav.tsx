@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import StaggeredMenu from './reactbits/StaggeredMenu'
 import { nav, site } from '../content/site'
 
-const items = [{ label: 'Inicio', href: '#contenido' }, ...nav].map((n) => ({
+const items = [{ label: 'Inicio', href: '/' }, ...nav].map((n) => ({
   label: n.label,
   ariaLabel: `Ir a ${n.label}`,
   link: n.href,
@@ -16,6 +17,8 @@ const socials = [
 
 // Colors mirror the @theme tokens in index.css (the component takes raw values).
 export default function Nav() {
+  const { pathname } = useLocation()
+  const atHome = pathname === '/'
   const [open, setOpen] = useState(false)
   // CTAs step aside while the quote form itself is on screen, and both wait out the hero,
   // which carries its own "Pedir cotización" button.
@@ -33,6 +36,8 @@ export default function Nav() {
     return () => ios.forEach((io) => io?.disconnect())
   }, [])
   const hide = open || atQuote
+  // En las páginas de servicio no hay hero: el CTA del nav tiene que mostrarse.
+  const hideCta = hide || (atHome && atHero)
 
   // Chapter indicator: which [data-chapter] section crosses the viewport's midline; the bar is overall page progress.
   // Light mode: a [data-theme="light"] section sits under the nav row.
@@ -92,15 +97,15 @@ export default function Nav() {
       </div>
 
       <a
-        href="#cotizar"
-        className={`fixed top-[calc(3rem+0.15em)] right-36 -translate-y-1/2 z-30 hidden link transition-[opacity,color] duration-500 md:block ${light ? 'text-ink-inverse' : 'text-ink'} ${hide || atHero ? 'pointer-events-none opacity-0' : ''}`}
+        href="/#cotizar"
+        className={`fixed top-[calc(3rem+0.15em)] right-36 -translate-y-1/2 z-30 hidden link transition-[opacity,color] duration-500 md:block ${light ? 'text-ink-inverse' : 'text-ink'} ${hideCta ? 'pointer-events-none opacity-0' : ''}`}
       >
         Pedir cotización
       </a>
 
       <a
-        href="#cotizar"
-        className={`btn-primary fixed inset-x-4 bottom-4 z-30 justify-center transition-opacity md:hidden ${hide || atHero ? 'pointer-events-none opacity-0' : ''}`}
+        href="/#cotizar"
+        className={`btn-primary fixed inset-x-4 bottom-4 z-30 justify-center transition-opacity md:hidden ${hideCta ? 'pointer-events-none opacity-0' : ''}`}
       >
         Pedir cotización
       </a>

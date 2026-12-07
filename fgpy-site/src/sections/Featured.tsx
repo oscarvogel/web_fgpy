@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { services } from '../content/services'
 
 const featured = services.filter((s) => ['biomasa', 'transporte', 'caminos'].includes(s.slug))
@@ -35,9 +36,14 @@ export default function Featured() {
               </ul>
               <h3 className="mb-4 text-4xl font-medium tracking-[-0.005em]">{s.title}</h3>
               <p className="mb-8 max-w-sm leading-relaxed text-ink-muted">{s.short}</p>
-              <a href="#cotizar" data-service={s.slug} className="link">
-                Cotizar este servicio
-              </a>
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+                <Link to={`/servicios/${s.slug}/`} className="link text-ink">
+                  Ver servicio
+                </Link>
+                <a href="#cotizar" data-service={s.slug} className="link text-ink-muted">
+                  Cotizar este servicio
+                </a>
+              </div>
             </div>
           </article>
         ))}

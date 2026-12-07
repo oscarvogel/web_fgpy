@@ -1,6 +1,6 @@
 # Forestal Paraguay — sitio web
 
-Sitio de una sola página (Vite + React). Requiere Node 20 o superior.
+Sitio de Forestal Paraguay (Vite + React): home de una página más una página por servicio. Requiere Node 20 o superior.
 
 ## Desarrollo
 

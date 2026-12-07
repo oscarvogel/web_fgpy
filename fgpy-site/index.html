@@ -12,193 +12,49 @@
     <link rel="preload" as="image" href="/img/slider2.webp" type="image/webp" fetchpriority="high" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d0f0d" />
-    <!-- Con el HTML prerenderizado, el contenido se oculta hasta que React monta
-         (lo saca main.tsx). Evita el salto del estado final a la animación. -->
-    <style>html.js-loading #root { visibility: hidden; }</style>    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <title>Forestal Paraguay | Chips de biomasa y servicios forestales</title>
-    <meta name="description" content="Chips de biomasa y servicios forestales integrales para la industria en Encarnación, Itapúa: trozado, transporte, caminos y abastecimiento." />
-    <link rel="canonical" href="https://forestalparaguay.com/" />
-    <!-- Link previews (WhatsApp, LinkedIn, Facebook): image URL must be absolute. -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_PY" />
-    <meta property="og:site_name" content="Forestal Paraguay" />
-    <meta property="og:url" content="https://forestalparaguay.com/" />
-    <meta property="og:title" content="Forestal Paraguay | Del monte al chip" />
-    <meta property="og:description" content="Servicios forestales integrales y chips de biomasa para la industria. Maquinaria propia, operación continua en Itapúa." />
-    <meta property="og:image" content="https://forestalparaguay.com/img/og.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Forwarder de Forestal Paraguay cargando troncos en una plantación de eucalipto" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Forestal Paraguay | Del monte al chip" />
-    <meta name="twitter:description" content="Servicios forestales integrales y chips de biomasa para la industria. Maquinaria propia, operación continua en Itapúa." />
-    <meta name="twitter:image" content="https://forestalparaguay.com/img/og.jpg" />
-    <!-- Datos estructurados: negocio local + catálogo de servicios + FAQ.
-         Keep in sync with src/content/site.ts, services.ts y faq.ts. -->
+    <style>html.js-loading #root { visibility: hidden; }</style>
+
+    <!-- Título, description, canonical y Open Graph los define cada ruta con
+         <Seo> (src/components/Seo.tsx); el prerender los captura en el HTML. -->
+
+    <!-- Entidad del negocio: se repite en todas las rutas. Catálogo y FAQ los
+         agregan Home y las páginas de servicio. Keep in sync con site.ts. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "LocalBusiness",
-            "@id": "https://forestalparaguay.com/#business",
-            "name": "Forestal Paraguay",
-            "description": "Servicios forestales integrales y generación de chips de biomasa para la industria.",
-            "url": "https://forestalparaguay.com/",
-            "logo": "https://forestalparaguay.com/img/fgpy.png",
-            "image": "https://forestalparaguay.com/img/og.jpg",
-            "telephone": "+595973524313",
-            "email": "administracion@forestalparaguay.com",
-            "sameAs": ["https://instagram.com/vogel.consultoria"],
-            "knowsAbout": [
-              "Chips de biomasa",
-              "Servicios forestales",
-              "Trozado forestal",
-              "Transporte forestal",
-              "Caminos forestales",
-              "Abastecimiento de biomasa"
-            ],
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Edificio La Soñada, Jóvenes por la Democracia esq. Constitución",
-              "addressLocality": "Encarnación",
-              "addressRegion": "Itapúa",
-              "addressCountry": "PY"
-            },
-            "geo": { "@type": "GeoCoordinates", "latitude": -27.3167, "longitude": -55.8667 },
-            "areaServed": { "@type": "AdministrativeArea", "name": "Itapúa, Paraguay" },
-            "openingHoursSpecification": {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-              "opens": "08:00",
-              "closes": "18:00"
-            },
-            "hasOfferCatalog": {
-              "@type": "OfferCatalog",
-              "name": "Servicios forestales",
-              "itemListElement": [
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Trozado con garra trozadora",
-                    "description": "Corte preciso en monte para optimizar el transporte y la manipulación de la madera.",
-                    "provider": { "@id": "https://forestalparaguay.com/#business" }
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Chips de biomasa",
-                    "description": "Residuos forestales transformados en chips de alta calidad para energía renovable y calefacción industrial.",
-                    "provider": { "@id": "https://forestalparaguay.com/#business" }
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Caminos forestales",
-                    "description": "Mantenimiento y consolidado de caminos para un acceso seguro y operaciones sin interrupciones.",
-                    "provider": { "@id": "https://forestalparaguay.com/#business" }
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Transporte forestal",
-                    "description": "Traslado de madera y productos forestales con equipos adaptados al terreno.",
-                    "provider": { "@id": "https://forestalparaguay.com/#business" }
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Planes de abastecimiento",
-                    "description": "Planificación estratégica para un suministro continuo, eficiente y sostenible.",
-                    "provider": { "@id": "https://forestalparaguay.com/#business" }
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Descarga con garra forestal",
-                    "description": "Descarga de camiones rápida y segura, reduciendo tiempos y riesgos en planta.",
-                    "provider": { "@id": "https://forestalparaguay.com/#business" }
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Fletes de máquinas",
-                    "description": "Traslado de maquinaria pesada con plancha transportadora, bajo normas de seguridad vigentes.",
-                    "provider": { "@id": "https://forestalparaguay.com/#business" }
-                  }
-                }
-              ]
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://forestalparaguay.com/#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "¿Qué es el chip de biomasa y para qué se usa?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Es biomasa forestal triturada a partir de residuos forestales y subproductos de la industria maderera. Se usa como combustible en calderas industriales, para energía renovable y calefacción."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "¿Qué servicios forestales ofrece Forestal Paraguay?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Trozado con garra trozadora, chips de biomasa, caminos forestales, transporte forestal, planes de abastecimiento, descarga con garra forestal y fletes de máquinas."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "¿Dónde opera Forestal Paraguay?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "En Encarnación, Itapúa, Paraguay. La operación se hace en monte y la entrega del chip, en la planta del cliente."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "¿Cómo se produce y se entrega el chip?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Se produce en origen con chipeadora propia y se entrega en la planta del cliente con flota propia. La ficha técnica se entrega junto con la cotización, según el uso de cada planta."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "¿Qué experiencia y capacidad tienen?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Más de 15 años en el monte, más de 100 proyectos completados y disponibilidad operativa 24/7 en campo, con maquinaria propia."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "¿Cómo pido una cotización?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Por WhatsApp o teléfono al +595 973 524313, por email a administracion@forestalparaguay.com o con el formulario del sitio. Atención comercial de lunes a viernes, de 8 a 18 h."
-                }
-              }
-            ]
-          }
-        ]
+        "@type": "LocalBusiness",
+        "@id": "https://forestalparaguay.com/#business",
+        "name": "Forestal Paraguay",
+        "description": "Servicios forestales integrales y generación de chips de biomasa para la industria.",
+        "url": "https://forestalparaguay.com/",
+        "logo": "https://forestalparaguay.com/img/fgpy.png",
+        "image": "https://forestalparaguay.com/img/og.jpg",
+        "telephone": "+595973524313",
+        "email": "administracion@forestalparaguay.com",
+        "sameAs": ["https://instagram.com/vogel.consultoria"],
+        "knowsAbout": [
+          "Chips de biomasa",
+          "Servicios forestales",
+          "Trozado forestal",
+          "Transporte forestal",
+          "Caminos forestales",
+          "Abastecimiento de biomasa"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Edificio La Soñada, Jóvenes por la Democracia esq. Constitución",
+          "addressLocality": "Encarnación",
+          "addressRegion": "Itapúa",
+          "addressCountry": "PY"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": -27.3167, "longitude": -55.8667 },
+        "areaServed": { "@type": "AdministrativeArea", "name": "Itapúa, Paraguay" },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        }
       }
     </script>
   </head>

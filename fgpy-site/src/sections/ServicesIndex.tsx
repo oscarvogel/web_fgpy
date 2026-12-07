@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { services } from '../content/services'
 
 const total = String(services.length).padStart(2, '0')
@@ -18,9 +19,8 @@ export default function ServicesIndex() {
         <ol data-anim="stagger" className="border-t border-line lg:col-span-7">
           {services.map((s, i) => (
             <li key={s.slug} className="border-b border-line">
-              <a
-                href="#cotizar"
-                data-service={s.slug}
+              <Link
+                to={`/servicios/${s.slug}/`}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 className="group grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 py-7 md:grid-cols-[4rem_1fr_auto] md:gap-x-6"
@@ -30,10 +30,10 @@ export default function ServicesIndex() {
                   {s.title}
                 </span>
                 <span className="hidden self-start pt-2 label text-ink-muted transition-colors group-hover:text-brand-soft md:block">
-                  Cotizar <span className="inline-block transition-transform duration-500 ease-out-expo group-hover:translate-x-1">→</span>
+                  Ver servicio <span className="inline-block transition-transform duration-500 ease-out-expo group-hover:translate-x-1">→</span>
                 </span>
                 <span className="col-start-2 max-w-md leading-relaxed text-ink-muted">{s.short}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ol>

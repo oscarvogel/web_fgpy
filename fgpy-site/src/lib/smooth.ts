@@ -20,6 +20,21 @@ export function startSmoothScroll() {
   lenis?.start()
 }
 
+/** Lleva el scroll al ancla de la página actual. Devuelve false si no existe. */
+export function scrollToHash(hash: string) {
+  const id = decodeURIComponent(hash.replace(/^#/, ''))
+  const target = document.getElementById(id)
+  if (!target) return false
+  if (lenis) lenis.scrollTo(target, { offset: -24 })
+  else target.scrollIntoView({ block: 'start' })
+  return true
+}
+
+export function scrollToTop() {
+  if (lenis) lenis.scrollTo(0, { immediate: true })
+  else window.scrollTo(0, 0)
+}
+
 /** Lenis smooth scroll driven by GSAP's ticker so ScrollTrigger stays in sync. */
 export function useSmoothScroll() {
   useEffect(() => {

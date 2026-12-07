@@ -4,13 +4,13 @@
 
 ## Servicios
 
-- [Trozado con garra trozadora](https://forestalparaguay.com/#servicios): corte preciso en monte para optimizar el transporte y la manipulación de la madera.
-- [Chips de biomasa](https://forestalparaguay.com/#servicios): residuos forestales transformados en chips para calderas industriales y energía renovable.
-- [Caminos forestales](https://forestalparaguay.com/#servicios): mantenimiento y consolidado de caminos para acceso seguro y operación continua.
-- [Transporte forestal](https://forestalparaguay.com/#servicios): traslado de madera y productos forestales con equipos adaptados al terreno.
-- [Planes de abastecimiento](https://forestalparaguay.com/#servicios): planificación para un suministro continuo, eficiente y sostenible.
-- [Descarga con garra forestal](https://forestalparaguay.com/#servicios): descarga de camiones rápida y segura, sin riesgos en planta.
-- [Fletes de máquinas](https://forestalparaguay.com/#servicios): traslado de maquinaria pesada con plancha transportadora.
+- [Trozado con garra trozadora](https://forestalparaguay.com/servicios/trozado/): corte preciso en monte para optimizar el transporte y la manipulación de la madera.
+- [Chips de biomasa](https://forestalparaguay.com/servicios/biomasa/): residuos forestales transformados en chips para calderas industriales y energía renovable.
+- [Caminos forestales](https://forestalparaguay.com/servicios/caminos/): mantenimiento y consolidado de caminos para acceso seguro y operación continua.
+- [Transporte forestal](https://forestalparaguay.com/servicios/transporte/): traslado de madera y productos forestales con equipos adaptados al terreno.
+- [Planes de abastecimiento](https://forestalparaguay.com/servicios/abastecimiento/): planificación para un suministro continuo, eficiente y sostenible.
+- [Descarga con garra forestal](https://forestalparaguay.com/servicios/descarga/): descarga de camiones rápida y segura, sin riesgos en planta.
+- [Fletes de máquinas](https://forestalparaguay.com/servicios/fletes/): traslado de maquinaria pesada con plancha transportadora.
 
 ## Capacidad
 

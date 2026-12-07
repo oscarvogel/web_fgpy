@@ -59,6 +59,13 @@ export default function Quote() {
     return () => document.removeEventListener('click', onClick)
   }, [])
 
+  // Las páginas de servicio llegan con /?servicio=<slug>#cotizar: se preselecciona.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('servicio')
+    const s = slug ? services.find((x) => x.slug === slug) : undefined
+    if (s) setForm((f) => ({ ...f, service: s.title }))
+  }, [])
+
   const waUrl = `${site.whatsapp}?text=${encodeURIComponent(buildMessage(form))}`
 
   const submit = (e: FormEvent) => {

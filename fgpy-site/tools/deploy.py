@@ -324,6 +324,7 @@ def do_verify(cfg: Config) -> int:
     base = cfg.root if cfg.root.startswith("http") else "https://forestalparaguay.com"
     checks = [
         ("/", 200, "página principal"),
+        ("/servicios/biomasa/", 200, "página de servicio"),
         ("/sitemap.xml", 200, "sitemap"),
         ("/robots.txt", 200, "robots"),
         ("/llms.txt", 200, "llms.txt"),
@@ -356,16 +357,31 @@ def do_verify(cfg: Config) -> int:
             extra = " (SPA)" if b"<div id=\"root\"" in body or b"id=\"root\"" in body else " (no parece el SPA)"
         print(f"[{mark}] {path} -> {status} (esperado {expected}) - {label}{extra}")
 
-    # El HTML de la home tiene que traer el contenido prerenderizado: si el build
-    # se publicó sin `node tools/prerender.mjs`, los bots sin JS ven un div vacío.
+    # El HTML tiene que traer el contenido prerenderizado en cada ruta: si el
+    # build se publicó sin prerender, los bots sin JS ven un div vacío.
+    prerender_checks = [
+        ("/", "Trozado con garra trozadora"),
+        ("/servicios/biomasa/", "Chips de biomasa"),
+    ]
+    for path, needle in prerender_checks:
+        try:
+            with urllib.request.urlopen(base.rstrip("/") + path, timeout=30) as response:
+                html = response.read().decode("utf-8", "replace")
+            ok = needle in html
+            failures += 0 if ok else 1
+            print(f"[{'ok' if ok else '!!'}] {path} -> {'HTML con contenido' if ok else 'sin contenido (falta prerender)'}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[!] {path} -> no se pudo verificar el prerender: {exc}")
+            failures += 1
+
     try:
-        with urllib.request.urlopen(base.rstrip("/") + "/", timeout=30) as response:
-            home = response.read().decode("utf-8", "replace")
-        prerendered = "Trozado con garra trozadora" in home
-        failures += 0 if prerendered else 1
-        print(f"[{'ok' if prerendered else '!!'}] / -> {'HTML prerenderizado' if prerendered else 'sin contenido (falta prerender)'}")
+        with urllib.request.urlopen(base.rstrip("/") + "/sitemap.xml", timeout=30) as response:
+            sitemap = response.read().decode("utf-8", "replace")
+        ok = "/servicios/biomasa/" in sitemap
+        failures += 0 if ok else 1
+        print(f"[{'ok' if ok else '!!'}] /sitemap.xml -> {'incluye las páginas de servicio' if ok else 'sin las páginas de servicio'}")
     except Exception as exc:  # noqa: BLE001
-        print(f"[!] / -> no se pudo verificar el prerender: {exc}")
+        print(f"[!] /sitemap.xml -> no se pudo verificar: {exc}")
         failures += 1
 
     return failures

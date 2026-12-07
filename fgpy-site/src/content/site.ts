@@ -9,8 +9,8 @@ export const site = {
 }
 
 export const nav = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Galería', href: '#galeria' },
-  { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Contacto', href: '#cotizar' },
+  { label: 'Servicios', href: '/#servicios' },
+  { label: 'Galería', href: '/#galeria' },
+  { label: 'Nosotros', href: '/#nosotros' },
+  { label: 'Contacto', href: '/#cotizar' },
 ]
